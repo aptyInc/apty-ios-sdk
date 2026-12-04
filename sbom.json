@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:b84d49f1-950c-4f4e-af0f-09024318f1b3",
+  "serialNumber": "urn:uuid:d9cddcd2-039d-40b1-8bf2-0f7ead0d9ab7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-04T09:20:49.891Z",
+    "timestamp": "2026-12-04T11:46:58.603Z",
     "tools": {
       "components": [
         {
@@ -28,7 +28,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5b5082c3005844acfd114508db1098fc1bf9d1640ff4fd6f31c1f79e3b5b9c02"
+          "content": "c538f3e53f06ca8569500880a86601eac4672a73a9e39b02c44b7f9a30573560"
         }
       ]
     }
@@ -47,7 +47,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5b5082c3005844acfd114508db1098fc1bf9d1640ff4fd6f31c1f79e3b5b9c02"
+          "content": "c538f3e53f06ca8569500880a86601eac4672a73a9e39b02c44b7f9a30573560"
         }
       ],
       "properties": [
@@ -69,7 +69,7 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "90a842b5aac8fca8b857261568c5670cbb9a65d34e83f6cb346adcba44ddc8b2"
+              "content": "c18c34219688ea3b67ff365dbc2d59b7f9fd8ac47b6c537497bba57ecd474115"
             }
           ]
         },
@@ -81,7 +81,7 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "577d05a878b9b88427d45a51f666db191c2ca3b24407502c48937de113ee89bc"
+              "content": "ab430304ae5691d956972743dbcd6c2e2bad818a482ab39c3bed5a72d8f42f16"
             }
           ]
         }
@@ -121,7 +121,35 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f442636d19ec4d3ed889b9fa62f2c478ad104258952b46e88863496b9935afb8"
+          "content": "adc1c57aa9a0dd0f285001c25110195aac6d3aa3c1eb2590d303fee8cc61aab9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "Yoga",
+      "name": "Yoga",
+      "version": "3.2.1",
+      "purl": "pkg:github/facebook/yoga@v3.2.1",
+      "supplier": {
+        "name": "Meta Platforms, Inc."
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "Flexbox layout engine. Vendored with its exported names renamed (AptyYG*, apty_vendor::yoga) and statically included in AptyKit, so it has no file or hash of its own.",
+      "properties": [
+        {
+          "name": "apty:linkage",
+          "value": "static"
+        },
+        {
+          "name": "apty:includedIn",
+          "value": "AptyKit"
         }
       ]
     }
@@ -137,7 +165,8 @@
       "ref": "AptyKit",
       "dependsOn": [
         "AptyCore",
-        "runtime-native.js"
+        "runtime-native.js",
+        "Yoga"
       ]
     },
     {
@@ -146,6 +175,10 @@
     },
     {
       "ref": "runtime-native.js",
+      "dependsOn": []
+    },
+    {
+      "ref": "Yoga",
       "dependsOn": []
     }
   ]
