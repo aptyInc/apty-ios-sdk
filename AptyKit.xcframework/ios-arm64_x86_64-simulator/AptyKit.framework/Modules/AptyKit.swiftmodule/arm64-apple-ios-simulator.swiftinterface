@@ -15,6 +15,7 @@ import JavaScriptCore
 import PDFKit
 import Security
 import Swift
+import UIKit.UIGestureRecognizerSubclass
 import UIKit
 import UniformTypeIdentifiers
 import WebKit
