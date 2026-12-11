@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:4370a478-71ef-489f-9800-370fc1f83c66",
+  "serialNumber": "urn:uuid:275e8d1e-fa9a-45cd-9808-8807f780c2a3",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-11T09:33:23.031Z",
+    "timestamp": "2026-12-11T13:55:48.363Z",
     "tools": {
       "components": [
         {
@@ -28,7 +28,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "539fabc1f7c8db47f5d8c341245f2b7b96d6dd406f3fb390081cf7ddc8ced47a"
+          "content": "d4f7e86f09c35771fae82fca6209291c234ef8679009449a7462a867c927e7d9"
         }
       ]
     }
@@ -47,7 +47,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "539fabc1f7c8db47f5d8c341245f2b7b96d6dd406f3fb390081cf7ddc8ced47a"
+          "content": "d4f7e86f09c35771fae82fca6209291c234ef8679009449a7462a867c927e7d9"
         }
       ],
       "properties": [
@@ -121,7 +121,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "7ce16b4319c3078643b9a51ae902d7d170f6a0b80e1b67e8373e6e2f4f97b596"
+          "content": "ed4e618b5cae0e346d300cc26df08b3cbf7acbd00f399f9bed4ffd2a55ff1287"
         }
       ]
     },
