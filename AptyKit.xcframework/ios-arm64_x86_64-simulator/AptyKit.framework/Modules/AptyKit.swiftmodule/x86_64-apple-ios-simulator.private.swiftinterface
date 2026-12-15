@@ -15,6 +15,7 @@ import JavaScriptCore
 import PDFKit
 import Security
 import Swift
+import SwiftUI
 import UIKit.UIGestureRecognizerSubclass
 import UIKit
 import UniformTypeIdentifiers
@@ -40,7 +41,55 @@ public enum Apty {
   @_Concurrency.MainActor public static func stop()
   @discardableResult
   @_Concurrency.MainActor public static func identify(id: Swift.String, email: Swift.String? = nil, attributes: [Swift.String : Swift.String] = [:]) -> Swift.Bool
+  @_Concurrency.MainActor public static func screen(_ name: Swift.String) -> AptyKit.AptyScreen
+  @_Concurrency.MainActor public static var guides: [AptyKit.AptyGuide] {
+    get
+  }
+  @_Concurrency.MainActor public static func observeGuides(_ handler: @escaping @_Concurrency.MainActor @Sendable ([AptyKit.AptyGuide]) -> Swift.Void) -> AptyKit.AptySubscription
+  @discardableResult
+  @_Concurrency.MainActor public static func startGuide(_ id: Swift.String) -> Swift.Bool
+  @discardableResult
+  @_Concurrency.MainActor public static func openMedia(_ id: Swift.String) -> Swift.Bool
   @_Concurrency.MainActor public static func reset()
+}
+public struct AptyGuide : Swift.Equatable, Swift.Hashable, Swift.Sendable, Swift.Identifiable, Swift.Decodable {
+  public enum Kind : Swift.String, Swift.Sendable, Swift.Decodable {
+    case workflow
+    case media
+    public init?(rawValue: Swift.String)
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  public let kind: AptyKit.AptyGuide.Kind
+  public let id: Swift.String
+  public let sourceId: Swift.String?
+  public let name: Swift.String
+  public init(kind: AptyKit.AptyGuide.Kind, id: Swift.String, sourceId: Swift.String?, name: Swift.String)
+  public static func == (a: AptyKit.AptyGuide, b: AptyKit.AptyGuide) -> Swift.Bool
+  public typealias ID = Swift.String
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+  public init(from decoder: any Swift.Decoder) throws
+}
+@_hasMissingDesignatedInitializers @_Concurrency.MainActor final public class AptySubscription {
+  @_Concurrency.MainActor final public func cancel()
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @_Concurrency.MainActor final public class AptyScreen {
+  @_Concurrency.MainActor final public let name: Swift.String
+  @_Concurrency.MainActor final public var isReleased: Swift.Bool {
+    get
+  }
+  @_Concurrency.MainActor final public func release()
+  @objc deinit
+}
+extension SwiftUICore.View {
+  @_Concurrency.MainActor @preconcurrency public func aptyScreen(_ name: Swift.String) -> some SwiftUICore.View
+  
 }
 public struct AptyConfigureLink : Swift.Equatable, Swift.Sendable {
   public let tenantId: Swift.String
@@ -69,6 +118,11 @@ public enum ManagedConfigurationKey : Swift.String, Swift.CaseIterable {
     get
   }
 }
+extension AptyKit.AptyGuide.Kind : Swift.Equatable {}
+extension AptyKit.AptyGuide.Kind : Swift.Hashable {}
+extension AptyKit.AptyGuide.Kind : Swift.RawRepresentable {}
+extension AptyKit.AptySubscription : Swift.Sendable {}
+extension AptyKit.AptyScreen : Swift.Sendable {}
 extension AptyKit.ManagedConfigurationKey : Swift.Equatable {}
 extension AptyKit.ManagedConfigurationKey : Swift.Hashable {}
 extension AptyKit.ManagedConfigurationKey : Swift.RawRepresentable {}
